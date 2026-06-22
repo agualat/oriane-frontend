@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestión de Transferencias - Oriane ERP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e7e7f2",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "secondary-container": "#bfd2fd",
+                        "surface-dim": "#d9d9e4",
+                        "on-secondary-container": "#475a7e",
+                        "surface-container-low": "#f3f3fd",
+                        "surface-variant": "#e1e2ec",
+                        "secondary": "#4c5e83",
+                        "on-tertiary-fixed": "#380d00",
+                        "surface": "#faf8ff",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#0c56d0",
+                        "primary": "#003d9b",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#001848",
+                        "border-subtle": "#DFE1E6",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "tertiary-container": "#a33500",
+                        "surface-gray": "#F4F5F7",
+                        "on-secondary-fixed-variant": "#34476a",
+                        "deep-charcoal": "#252525",
+                        "secondary-fixed": "#d7e2ff",
+                        "outline-variant": "#c3c6d6",
+                        "success-green": "#36B37E",
+                        "tertiary-fixed-dim": "#ffb59b",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#c4d2ff",
+                        "on-surface": "#191b23",
+                        "background": "#faf8ff",
+                        "primary-fixed": "#dae2ff",
+                        "inverse-primary": "#b2c5ff",
+                        "on-secondary-fixed": "#041b3c",
+                        "surface-bright": "#faf8ff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#ffc6b2",
+                        "tertiary-fixed": "#ffdbcf",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#7b2600",
+                        "secondary-fixed-dim": "#b4c7f1",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#ededf8",
+                        "on-tertiary-fixed-variant": "#812800",
+                        "on-surface-variant": "#434654",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "outline": "#737685",
+                        "inverse-surface": "#2e3038",
+                        "primary-container": "#0052cc",
+                        "inverse-on-surface": "#f0f0fb",
+                        "surface-container-highest": "#e1e2ec",
+                        "on-background": "#191b23",
+                        "error-red": "#FF5630"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "row-height-dense": "40px",
+                        "sidebar-width": "260px",
+                        "sidebar-collapsed": "64px",
+                        "row-height-standard": "56px",
+                        "container-max": "1440px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "table-data": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "table-data": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+            font-size: 20px;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md flex min-h-screen">
+<nav class="w-sidebar-width h-screen fixed left-0 top-0 border-r border-border-subtle bg-surface-container-lowest flex flex-col h-full py-gutter px-4 z-50">
+<div class="mb-8 px-3 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-on-primary font-bold">O</div>
+<div>
+<div class="text-headline-md font-headline-md font-bold text-primary">Oriane</div>
+<div class="text-[10px] text-on-surface-variant uppercase tracking-wider">Enterprise Resource Planning</div>
+</div>
+</div>
+<button class="bg-primary text-on-primary rounded-DEFAULT py-2 px-4 mb-6 flex items-center justify-center gap-2 font-bold hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            New Transaction
+        </button>
+<div class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:text-primary hover:bg-surface-gray transition-colors duration-200 active:opacity-80 transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-primary font-bold border-l-4 border-primary bg-surface-container active:opacity-80 transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:text-primary hover:bg-surface-gray transition-colors duration-200 active:opacity-80 transition-all" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+                Sales
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:text-primary hover:bg-surface-gray transition-colors duration-200 active:opacity-80 transition-all" href="#">
+<span class="material-symbols-outlined">payments</span>
+                Finance
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:text-primary hover:bg-surface-gray transition-colors duration-200 active:opacity-80 transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Reports
+            </a>
+</div>
+<div class="border-t border-border-subtle pt-4 mt-auto flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:text-primary hover:bg-surface-gray transition-colors duration-200 active:opacity-80 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:text-primary hover:bg-surface-gray transition-colors duration-200 active:opacity-80 transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+<div class="mt-4 px-3 flex items-center gap-3">
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover border border-border-subtle" data-alt="A professional corporate headshot of a female administrator in a modern office environment. High-key lighting, bright white background. Minimalist corporate modern style." src="https://lh3.googleusercontent.com/aida/AP1WRLsgKhd8RapylEmAwkepRQwZgiFMoFybfqynyHRUAmPsrIPhU28j1YI7BNdQ7y4SsULLf1LRE_bT3QSWjbbWGKLJPvHqIOl9Mh65WdVyHKuOlsIA5R3314QgFxubXyAySyKxtKFy2Gb82dOwuhey3Lqaj1JT0Lwl6nExVTC7kWptQGTGBc3F-7V61bsWUtRNWgQOLsl36J82MmFBSCEwThgBigs86eI6f-RQHO6qtWl9WlLzY7KY_9ijcXs"/>
+<span class="font-bold text-sm text-on-surface">Oriane Admin</span>
+</div>
+</nav>
+<div class="flex-1 ml-sidebar-width flex flex-col w-[calc(100%-260px)]">
+<header class="h-row-height-standard w-full sticky top-0 z-40 border-b border-border-subtle bg-surface flex justify-between items-center px-gutter">
+<div class="flex items-center gap-4 w-96">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-1.5 bg-surface-gray border border-transparent focus:border-primary focus:bg-surface rounded-DEFAULT text-sm outline-none transition-all" placeholder="Buscar transferencias..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors scale-95 active:scale-90 transition-transform flex items-center justify-center w-8 h-8 rounded-full hover:bg-surface-gray">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors scale-95 active:scale-90 transition-transform flex items-center justify-center w-8 h-8 rounded-full hover:bg-surface-gray">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-6 w-px bg-border-subtle mx-2"></div>
+<button class="bg-surface-container text-primary font-bold px-4 py-1.5 rounded-DEFAULT text-sm hover:bg-primary-fixed transition-colors border border-transparent">
+                    Create New
+                </button>
+</div>
+</header>
+<main class="flex-1 p-gutter max-w-container-max mx-auto w-full">
+<div class="flex justify-between items-end mb-8">
+<div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant mb-2">
+<span>Inventario</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-medium">Gestión de Transferencias</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Transferencias entre Bodegas</h1>
+</div>
+<button class="bg-primary text-on-primary px-5 py-2.5 rounded-DEFAULT font-bold flex items-center gap-2 hover:bg-on-primary-fixed-variant transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+                    Nueva Transferencia
+                </button>
+</div>
+<div class="grid grid-cols-4 gap-4 mb-6">
+<div class="bg-surface border border-border-subtle rounded-lg p-4 flex flex-col gap-1 relative overflow-hidden">
+<div class="absolute right-0 top-0 w-16 h-16 bg-surface-container rounded-bl-full opacity-50"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">En Tránsito</span>
+<span class="font-headline-lg text-headline-lg text-on-surface">24</span>
+<span class="text-xs text-secondary flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +3 hoy
+                    </span>
+</div>
+<div class="bg-surface border border-border-subtle rounded-lg p-4 flex flex-col gap-1 relative overflow-hidden">
+<div class="absolute right-0 top-0 w-16 h-16 bg-error-container rounded-bl-full opacity-50"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Borradores</span>
+<span class="font-headline-lg text-headline-lg text-on-surface">12</span>
+<span class="text-xs text-secondary flex items-center gap-1 mt-1">
+                        Requieren acción
+                    </span>
+</div>
+<div class="bg-surface border border-border-subtle rounded-lg p-4 flex flex-col gap-1 relative overflow-hidden">
+<div class="absolute right-0 top-0 w-16 h-16 bg-surface-container rounded-bl-full opacity-50"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Recibidas (Mes)</span>
+<span class="font-headline-lg text-headline-lg text-on-surface">148</span>
+<span class="text-xs text-secondary flex items-center gap-1 mt-1">
+                        98% a tiempo
+                    </span>
+</div>
+<div class="bg-surface border border-border-subtle rounded-lg p-4 flex flex-col gap-1 relative overflow-hidden">
+<div class="absolute right-0 top-0 w-16 h-16 bg-surface-container rounded-bl-full opacity-50"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Volumen (Unidades)</span>
+<span class="font-headline-lg text-headline-lg text-on-surface">8.4k</span>
+<span class="text-xs text-secondary flex items-center gap-1 mt-1">
+                        Total transferido
+                    </span>
+</div>
+</div>
+<div class="bg-surface border border-border-subtle rounded-lg shadow-sm overflow-hidden flex flex-col">
+<div class="p-4 border-b border-border-subtle flex justify-between items-center bg-surface-bright">
+<div class="flex gap-2">
+<button class="px-3 py-1.5 text-sm font-medium bg-surface-gray border border-border-subtle rounded text-on-surface flex items-center gap-2 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[16px]">filter_list</span> Filtrar
+                        </button>
+<select class="px-3 py-1.5 text-sm font-medium bg-surface border border-border-subtle rounded text-on-surface outline-none focus:border-primary">
+<option>Todos los estados</option>
+<option>Borrador</option>
+<option>Enviado</option>
+<option>Recibido</option>
+<option>Cancelado</option>
+</select>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1 text-sm font-medium">
+<span class="material-symbols-outlined text-[16px]">download</span> Exportar
+                    </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-gray border-b border-border-subtle">
+<th class="font-label-caps text-label-caps text-on-surface-variant px-4 py-3 font-semibold">ID Transferencia</th>
+<th class="font-label-caps text-label-caps text-on-surface-variant px-4 py-3 font-semibold">Bodega Origen</th>
+<th class="font-label-caps text-label-caps text-on-surface-variant px-4 py-3 font-semibold">Bodega Destino</th>
+<th class="font-label-caps text-label-caps text-on-surface-variant px-4 py-3 font-semibold">Fecha Solicitud</th>
+<th class="font-label-caps text-label-caps text-on-surface-variant px-4 py-3 font-semibold">Estado</th>
+<th class="font-label-caps text-label-caps text-on-surface-variant px-4 py-3 font-semibold text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="font-table-data text-table-data text-on-surface">
+<tr class="border-b border-border-subtle hover:bg-surface-gray transition-colors h-row-height-dense">
+<td class="px-4 py-2 font-medium">TRN-2023-1042</td>
+<td class="px-4 py-2">Bodega Central (CDMX)</td>
+<td class="px-4 py-2">Sucursal Norte (MTY)</td>
+<td class="px-4 py-2 text-on-surface-variant">24 Oct, 2023</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-primary-fixed text-on-primary-fixed">
+                                        Enviado
+                                    </span>
+</td>
+<td class="px-4 py-2 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="border-b border-border-subtle hover:bg-surface-gray transition-colors h-row-height-dense">
+<td class="px-4 py-2 font-medium">TRN-2023-1043</td>
+<td class="px-4 py-2">Centro Distribución Sur</td>
+<td class="px-4 py-2">Bodega Central (CDMX)</td>
+<td class="px-4 py-2 text-on-surface-variant">24 Oct, 2023</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-surface-container-high text-on-surface-variant">
+                                        Borrador
+                                    </span>
+</td>
+<td class="px-4 py-2 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="border-b border-border-subtle hover:bg-surface-gray transition-colors h-row-height-dense">
+<td class="px-4 py-2 font-medium">TRN-2023-1041</td>
+<td class="px-4 py-2">Bodega Central (CDMX)</td>
+<td class="px-4 py-2">Retail Store #04</td>
+<td class="px-4 py-2 text-on-surface-variant">23 Oct, 2023</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-[#E3FCEF] text-[#006644]">
+                                        Recibido
+                                    </span>
+</td>
+<td class="px-4 py-2 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="border-b border-border-subtle hover:bg-surface-gray transition-colors h-row-height-dense">
+<td class="px-4 py-2 font-medium">TRN-2023-1040</td>
+<td class="px-4 py-2">Sucursal Este (VER)</td>
+<td class="px-4 py-2">Bodega Central (CDMX)</td>
+<td class="px-4 py-2 text-on-surface-variant">22 Oct, 2023</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-error-container text-on-error-container">
+                                        Cancelado
+                                    </span>
+</td>
+<td class="px-4 py-2 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="border-b border-border-subtle hover:bg-surface-gray transition-colors h-row-height-dense">
+<td class="px-4 py-2 font-medium">TRN-2023-1039</td>
+<td class="px-4 py-2">Bodega Central (CDMX)</td>
+<td class="px-4 py-2">Sucursal Occidente (GDL)</td>
+<td class="px-4 py-2 text-on-surface-variant">22 Oct, 2023</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-primary-fixed text-on-primary-fixed">
+                                        Enviado
+                                    </span>
+</td>
+<td class="px-4 py-2 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-gray transition-colors h-row-height-dense">
+<td class="px-4 py-2 font-medium">TRN-2023-1038</td>
+<td class="px-4 py-2">Retail Store #01</td>
+<td class="px-4 py-2">Bodega Central (CDMX)</td>
+<td class="px-4 py-2 text-on-surface-variant">21 Oct, 2023</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-[#E3FCEF] text-[#006644]">
+                                        Recibido
+                                    </span>
+</td>
+<td class="px-4 py-2 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-border-subtle flex justify-between items-center bg-surface-bright text-sm text-on-surface-variant">
+<span>Mostrando 1 a 6 de 124 transferencias</span>
+<div class="flex items-center gap-2">
+<button class="p-1 rounded hover:bg-surface-gray text-outline transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<span class="px-2 font-medium text-on-surface">1</span>
+<button class="p-1 rounded hover:bg-surface-gray text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

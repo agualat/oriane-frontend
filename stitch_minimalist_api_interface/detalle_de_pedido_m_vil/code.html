@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Review - Oriane ERP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#0c56d0",
+                        "outline-variant": "#c3c6d6",
+                        "surface-dim": "#d9d9e4",
+                        "background": "#faf8ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f3f3fd",
+                        "surface-gray": "#F4F5F7",
+                        "on-primary": "#ffffff",
+                        "error-red": "#FF5630",
+                        "on-error-container": "#93000a",
+                        "border-subtle": "#DFE1E6",
+                        "surface-container-highest": "#e1e2ec",
+                        "secondary-fixed-dim": "#b4c7f1",
+                        "primary": "#003d9b",
+                        "on-primary-container": "#c4d2ff",
+                        "on-tertiary-fixed-variant": "#812800",
+                        "on-background": "#191b23",
+                        "tertiary-container": "#a33500",
+                        "on-surface": "#191b23",
+                        "surface": "#faf8ff",
+                        "tertiary": "#7b2600",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59b",
+                        "surface-variant": "#e1e2ec",
+                        "inverse-on-surface": "#f0f0fb",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#041b3c",
+                        "on-tertiary-fixed": "#380d00",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "secondary-container": "#bfd2fd",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-secondary-container": "#475a7e",
+                        "on-tertiary-container": "#ffc6b2",
+                        "success-green": "#36B37E",
+                        "on-primary-fixed": "#001848",
+                        "outline": "#737685",
+                        "inverse-primary": "#b2c5ff",
+                        "surface-container": "#ededf8",
+                        "deep-charcoal": "#252525",
+                        "surface-bright": "#faf8ff",
+                        "primary-container": "#0052cc",
+                        "primary-fixed": "#dae2ff",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "on-surface-variant": "#434654",
+                        "on-secondary-fixed-variant": "#34476a",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#d7e2ff",
+                        "surface-container-high": "#e7e7f2",
+                        "inverse-surface": "#2e3038",
+                        "error-container": "#ffdad6",
+                        "secondary": "#4c5e83"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-collapsed": "64px",
+                        "row-height-dense": "40px",
+                        "sidebar-width": "260px",
+                        "row-height-standard": "56px",
+                        "container-max": "1440px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "table-data": ["Inter"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "table-data": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-full py-4 bg-surface-container-lowest border-r border-border-subtle w-sidebar-width h-screen fixed left-0 top-0 z-40">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary font-bold text-lg">O</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">Oriane</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Enterprise Resource Planning</p>
+</div>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full bg-primary text-on-primary py-2 rounded font-body-md text-body-md hover:opacity-90 transition-opacity">
+                New Transaction
+            </button>
+</div>
+<ul class="flex-1 px-3 space-y-1">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 font-label-caps text-label-caps cursor-pointer" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 font-label-caps text-label-caps cursor-pointer" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">inventory_2</span>
+                    Inventory
+                </a>
+</li>
+<li>
+<!-- Active Tab: Sales -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg border-l-4 border-primary text-primary font-bold bg-surface-container-low transition-colors duration-200 font-label-caps text-label-caps cursor-pointer" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">receipt_long</span>
+                    Sales
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 font-label-caps text-label-caps cursor-pointer" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_balance</span>
+                    Finance
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 font-label-caps text-label-caps cursor-pointer" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">assessment</span>
+                    Reports
+                </a>
+</li>
+</ul>
+<div class="px-3 mt-auto border-t border-border-subtle pt-4">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 font-label-caps text-label-caps cursor-pointer" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+                        Settings
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 font-label-caps text-label-caps cursor-pointer" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">help_outline</span>
+                        Help
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="hidden md:flex justify-between items-center px-gutter max-w-container-max ml-auto bg-surface-container-lowest h-row-height-standard w-[calc(100%-260px)] fixed top-0 right-0 z-30 border-b border-border-subtle transition-all duration-200">
+<div class="flex-1 flex items-center">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 rounded-full border border-border-subtle bg-surface-bright focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md outline-none transition-colors" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-all duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-all duration-200">
+<span class="material-symbols-outlined">apps</span>
+</button>
+<div class="ml-4 w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden cursor-pointer">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLur0YRthdn0SzE5AWKEgPBV_QFwfDY5QASth3T-38vsjtql6mTdOZlQWRQ8wh3rRokF_qF0_w_GMg5qUZuYqWxIhW5E2FY9xOnjCQ1ewDVsvBcN7UOzOTDJffbt05kSU3ZC6-6VwjluVCv7slGxQ4C8Hfp2ysv6HdmuOuVdUI4PZdiQKQsbl0InOMfQqJTfC4SANQTOu0200VYGBUOwGjLVNVGxo2N-7AdlG7vk9Bn23PlOTN3n9azdoTg"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="md:ml-sidebar-width pt-row-height-standard min-h-screen px-4 md:px-gutter py-8 max-w-container-max mx-auto">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm mb-6">
+<a class="hover:text-primary transition-colors" href="#">Sales</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Facturación Móvil</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-semibold">MO-2023-1001</span>
+</div>
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-8">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">MO-2023-1001</h2>
+<span class="inline-flex items-center px-2 py-1 rounded bg-surface-dim text-on-surface-variant font-label-caps text-[10px] uppercase tracking-wider font-bold">Pending</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Acme Corp Logistics • Oct 24, 2023 at 14:30 PST</p>
+</div>
+<!-- Action Bar -->
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded border border-border-subtle text-deep-charcoal hover:bg-surface-container-high transition-colors font-label-caps text-label-caps flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">print</span>
+                    Print/Export
+                </button>
+<button class="px-4 py-2 rounded bg-surface-container-high text-error-red hover:bg-error-container transition-colors font-label-caps text-label-caps">
+                    Reject Order
+                </button>
+<button class="px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-container transition-colors font-label-caps text-label-caps shadow-sm">
+                    Approve Order
+                </button>
+</div>
+</div>
+<!-- Two Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column: Items (Span 2) -->
+<div class="lg:col-span-2 space-y-6">
+<!-- Items Table Card -->
+<div class="bg-surface-container-lowest rounded-lg border border-border-subtle overflow-hidden">
+<div class="px-4 py-3 bg-surface-gray border-b border-border-subtle">
+<h3 class="font-label-caps text-label-caps text-on-surface">Order Items</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-gray border-b border-border-subtle font-label-caps text-label-caps text-on-surface-variant">
+<th class="px-4 py-2 font-semibold">SKU</th>
+<th class="px-4 py-2 font-semibold">Product Name</th>
+<th class="px-4 py-2 font-semibold text-right">Qty</th>
+<th class="px-4 py-2 font-semibold text-right">Unit Price</th>
+<th class="px-4 py-2 font-semibold text-right">Total</th>
+</tr>
+</thead>
+<tbody class="font-table-data text-table-data text-on-surface">
+<tr class="border-b border-border-subtle hover:bg-[#F8F9FA] transition-colors">
+<td class="px-4 py-3 text-on-surface-variant">LOG-X1-99</td>
+<td class="px-4 py-3 font-medium">Industrial Freight Container (20ft)</td>
+<td class="px-4 py-3 text-right">2</td>
+<td class="px-4 py-3 text-right">$850.00</td>
+<td class="px-4 py-3 text-right font-medium">$1,700.00</td>
+</tr>
+<tr class="border-b border-border-subtle hover:bg-[#F8F9FA] transition-colors">
+<td class="px-4 py-3 text-on-surface-variant">PK-SUP-04</td>
+<td class="px-4 py-3 font-medium">Heavy Duty Packing Supplies Kit</td>
+<td class="px-4 py-3 text-right">5</td>
+<td class="px-4 py-3 text-right">$45.00</td>
+<td class="px-4 py-3 text-right font-medium">$225.00</td>
+</tr>
+<tr class="border-b border-border-subtle hover:bg-[#F8F9FA] transition-colors">
+<td class="px-4 py-3 text-on-surface-variant">SRV-FR-IN</td>
+<td class="px-4 py-3 font-medium">Freight Insurance Coverage (Tier 1)</td>
+<td class="px-4 py-3 text-right">1</td>
+<td class="px-4 py-3 text-right">$300.00</td>
+<td class="px-4 py-3 text-right font-medium">$300.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Summary Section -->
+<div class="px-4 py-4 bg-surface-bright flex justify-end">
+<div class="w-64 space-y-2">
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Subtotal</span>
+<span>$2,225.00</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Taxes (10%)</span>
+<span>$225.00</span>
+</div>
+<div class="flex justify-between font-headline-md text-headline-md text-on-surface pt-2 border-t border-border-subtle mt-2">
+<span>Total</span>
+<span>$2,450.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Notes Section -->
+<div class="bg-surface-container-lowest rounded-lg border border-border-subtle p-4">
+<h3 class="font-label-caps text-label-caps text-on-surface mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">edit_note</span>
+                        Mobile Operator Notes
+                    </h3>
+<p class="font-body-md text-body-md text-on-surface-variant bg-surface-container-low p-3 rounded border border-border-subtle italic">
+                        "Customer requested priority loading for the 20ft containers. Ensure packing supplies are kept dry. Credit check cleared on site via mobile terminal."
+                    </p>
+</div>
+</div>
+<!-- Right Column: Details & Metadata (Span 1) -->
+<div class="lg:col-span-1 space-y-6">
+<!-- Customer Details Card -->
+<div class="bg-surface-container-lowest rounded-lg border border-border-subtle p-4">
+<h3 class="font-label-caps text-label-caps text-on-surface mb-4 border-b border-border-subtle pb-2">Customer Information</h3>
+<div class="space-y-4">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Company</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">Acme Corp Logistics</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Contact Person</span>
+<span class="font-body-md text-body-md text-on-surface">Jane Doe</span>
+<a class="block font-body-md text-body-md text-surface-tint hover:underline" href="mailto:jane.doe@acmecorp.com">jane.doe@acmecorp.com</a>
+<span class="block font-body-md text-body-md text-on-surface">+1 (555) 019-2834</span>
+</div>
+</div>
+</div>
+<!-- Shipping & Payment Card -->
+<div class="bg-surface-container-lowest rounded-lg border border-border-subtle p-4">
+<h3 class="font-label-caps text-label-caps text-on-surface mb-4 border-b border-border-subtle pb-2">Delivery &amp; Payment</h3>
+<div class="space-y-4">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">local_shipping</span> Delivery Address
+                            </span>
+<span class="font-body-md text-body-md text-on-surface block">
+                                1440 Industry Way, Suite 200<br/>
+                                Logistics Park West<br/>
+                                Seattle, WA 98104
+                            </span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">credit_card</span> Payment Method
+                            </span>
+<span class="inline-flex items-center gap-2 font-body-md text-body-md text-on-surface bg-surface-container px-2 py-1 rounded">
+                                Corporate Credit (Term 30)
+                            </span>
+</div>
+</div>
+</div>
+<!-- Mobile Logs Card -->
+<div class="bg-surface-container-lowest rounded-lg border border-border-subtle p-4 bg-surface-gray">
+<h3 class="font-label-caps text-label-caps text-on-surface mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">smartphone</span>
+                        Mobile Logs
+                    </h3>
+<ul class="space-y-3 relative before:absolute before:inset-y-0 before:left-2 before:w-px before:bg-border-subtle">
+<li class="relative pl-6">
+<span class="absolute left-1 top-1.5 w-2 h-2 rounded-full bg-primary ring-2 ring-surface-gray"></span>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Oct 24, 14:30 PST</div>
+<div class="font-body-md text-body-md text-on-surface">Order submitted via Mobile App (v2.4.1)</div>
+<div class="font-label-sm text-label-sm text-outline mt-0.5">By: Rep_ID_884 (M. Johnson)</div>
+</li>
+<li class="relative pl-6">
+<span class="absolute left-1 top-1.5 w-2 h-2 rounded-full bg-outline-variant ring-2 ring-surface-gray"></span>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Oct 24, 14:15 PST</div>
+<div class="font-body-md text-body-md text-on-surface">Draft created offline</div>
+<div class="font-label-sm text-label-sm text-outline mt-0.5">Location: Lat 47.6062, Lon -122.3321</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+</body></html>

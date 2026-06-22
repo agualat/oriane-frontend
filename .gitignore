@@ -1,0 +1,8 @@
+node_modules/
+.next/
+opencode.jsonc
+AGENTS.md
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts

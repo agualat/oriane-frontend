@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Oriane - Finanzas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#041b3c",
+                        "on-secondary-fixed-variant": "#34476a",
+                        "primary": "#003d9b",
+                        "surface-container-highest": "#e1e2ec",
+                        "surface-dim": "#d9d9e4",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#bfd2fd",
+                        "primary-fixed": "#dae2ff",
+                        "secondary-fixed": "#d7e2ff",
+                        "surface-tint": "#0c56d0",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "deep-charcoal": "#252525",
+                        "success-green": "#36B37E",
+                        "inverse-primary": "#b2c5ff",
+                        "tertiary-fixed-dim": "#ffb59b",
+                        "on-surface": "#191b23",
+                        "on-surface-variant": "#434654",
+                        "on-primary-container": "#c4d2ff",
+                        "secondary-fixed-dim": "#b4c7f1",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f0f0fb",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "error-red": "#FF5630",
+                        "surface": "#faf8ff",
+                        "tertiary": "#7b2600",
+                        "on-primary-fixed": "#001848",
+                        "inverse-surface": "#2e3038",
+                        "surface-container-high": "#e7e7f2",
+                        "surface-bright": "#faf8ff",
+                        "secondary": "#4c5e83",
+                        "background": "#faf8ff",
+                        "on-background": "#191b23",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-tertiary-fixed-variant": "#812800",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#380d00",
+                        "on-error-container": "#93000a",
+                        "surface-gray": "#F4F5F7",
+                        "primary-container": "#0052cc",
+                        "surface-variant": "#e1e2ec",
+                        "surface-container": "#ededf8",
+                        "tertiary-container": "#a33500",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#ffc6b2",
+                        "outline-variant": "#c3c6d6",
+                        "error-container": "#ffdad6",
+                        "outline": "#737685",
+                        "surface-container-low": "#f3f3fd",
+                        "border-subtle": "#DFE1E6",
+                        "on-secondary-container": "#475a7e",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "row-height-dense": "40px",
+                        "row-height-standard": "56px",
+                        "gutter": "24px",
+                        "sidebar-collapsed": "64px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "table-data": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "table-data": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="bg-surface w-sidebar-width h-screen fixed left-0 top-0 border-r border-border-subtle flex flex-col h-full py-6 z-20 hidden md:flex">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary font-bold">O</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary leading-none">Oriane</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">ERP Business Suite</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1 flex-1 font-label-caps text-label-caps uppercase tracking-wider">
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-gray transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-gray transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="inventory_2">inventory_2</span>
+<span>Inventario</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-gray transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="payments">payments</span>
+<span>Ventas</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-primary border-l-4 border-primary font-bold bg-surface-container-low opacity-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px] fill" data-icon="account_balance_wallet" data-weight="fill">account_balance_wallet</span>
+<span>Finanzas</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-gray transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="analytics">analytics</span>
+<span>Reportes</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 ml-0 md:ml-sidebar-width flex flex-col min-h-screen relative">
+<!-- TopNavBar -->
+<header class="bg-surface fixed top-0 right-0 w-full md:w-[calc(100%-260px)] h-row-height-standard border-b border-border-subtle flex justify-between items-center px-gutter z-10 font-body-md text-body-md">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface-variant p-2">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-gray border border-transparent rounded-full text-body-md focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all w-64 md:w-80" placeholder="Buscar movimientos, cuentas..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant hover:bg-surface-container rounded-full p-2 transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container rounded-full p-2 transition-all">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="ml-2 w-8 h-8 rounded-full bg-primary-container overflow-hidden border border-border-subtle cursor-pointer">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Professional corporate headshot of a mature businessman with short hair and a subtle smile. He is wearing a tailored dark suit over a crisp white shirt, standing against a neutral light grey background. The lighting is soft and studio-quality, creating a high-end, reliable corporate aesthetic consistent with enterprise software." src="https://lh3.googleusercontent.com/aida/AP1WRLuVa9NiEthDxO-8DLM_9sAVP65b9jGsAywUxVwK3UBPts6_3hof8OpqMSXnAgKYVANnEPUi12FKGO7ZSsOHBMoL1wIrtg8Y8C52-CIvAhZpYsS_fwInNDRuc3jq87FmADpb5fLgtxBVnKGQoM6glJ_GhEHZEh5c-mZOmCM4Vfua4hdCsNLj7eCLqMqiz1peEraN0YK_P7LJ-VbHJIOsyu3OSApSca1kBevLuHadQ_tCjxNGui-VcSnBI_g"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 mt-row-height-standard p-gutter max-w-container-max mx-auto w-full">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface mb-1">Gestión de Finanzas</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Resumen de liquidez, cuentas bancarias y flujo de caja.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface border border-border-subtle rounded text-deep-charcoal font-body-md text-body-md font-medium hover:bg-surface-gray transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="receipt_long">receipt_long</span>
+                        Registrar Gasto
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-surface border border-border-subtle rounded text-deep-charcoal font-body-md text-body-md font-medium hover:bg-surface-gray transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="swap_horiz">swap_horiz</span>
+                        Transferencia
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded font-body-md text-body-md font-medium hover:bg-on-primary-fixed-variant transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                        Nueva Conciliación
+                    </button>
+</div>
+</div>
+<!-- Liquidity Summary (Bento Grid) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Total Banks -->
+<div class="bg-surface border border-border-subtle rounded-lg p-5 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-1">Saldo en Bancos</p>
+<h3 class="font-headline-lg text-headline-lg font-bold text-on-surface">$1,245,000.50</h3>
+</div>
+<div class="w-10 h-10 rounded-full bg-secondary-container text-primary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+</div>
+</div>
+<div class="flex items-center gap-2 font-label-sm text-label-sm">
+<span class="text-success-green flex items-center font-medium"><span class="material-symbols-outlined text-[14px]" data-icon="arrow_upward">arrow_upward</span> 2.4%</span>
+<span class="text-on-surface-variant">vs mes anterior</span>
+</div>
+</div>
+<!-- Cash -->
+<div class="bg-surface border border-border-subtle rounded-lg p-5 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-1">Efectivo en Caja</p>
+<h3 class="font-headline-lg text-headline-lg font-bold text-on-surface">$12,450.00</h3>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+</div>
+<div class="flex items-center gap-2 font-label-sm text-label-sm">
+<span class="text-error-red flex items-center font-medium"><span class="material-symbols-outlined text-[14px]" data-icon="arrow_downward">arrow_downward</span> 0.8%</span>
+<span class="text-on-surface-variant">vs mes anterior</span>
+</div>
+</div>
+<!-- Pending Conciliations -->
+<div class="bg-surface border border-border-subtle rounded-lg p-5 flex flex-col justify-between relative overflow-hidden">
+<div class="absolute right-0 top-0 w-32 h-32 bg-error-container rounded-bl-full opacity-50 -z-0"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-1">Conciliaciones Pend.</p>
+<h3 class="font-headline-lg text-headline-lg font-bold text-on-surface">14</h3>
+</div>
+<div class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+</div>
+<div class="flex items-center gap-2 font-label-sm text-label-sm relative z-10">
+<span class="text-error font-medium">Atención requerida</span>
+<span class="text-on-surface-variant">en 3 cuentas</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Bank Accounts List (1/3 width on desktop) -->
+<div class="lg:col-span-1 bg-surface border border-border-subtle rounded-lg flex flex-col h-full">
+<div class="p-4 border-b border-border-subtle flex justify-between items-center bg-surface-gray rounded-t-lg">
+<h3 class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">Cuentas Bancarias</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-2">
+<!-- Account Item -->
+<div class="p-3 border-b border-border-subtle hover:bg-[#F8F9FA] transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-1">
+<div class="font-body-md text-body-md font-medium text-on-surface">Banco Pichincha</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface">$850,200.00</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Corriente •••• 4589</div>
+<div class="font-label-sm text-label-sm text-success-green flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="check_circle">check_circle</span>
+                                    Al día
+                                </div>
+</div>
+</div>
+<!-- Account Item -->
+<div class="p-3 border-b border-border-subtle hover:bg-[#F8F9FA] transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-1">
+<div class="font-body-md text-body-md font-medium text-on-surface">Banco Guayaquil</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface">$320,500.50</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Ahorros •••• 1204</div>
+<div class="font-label-sm text-label-sm text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="error">error</span>
+                                    Pendiente (3 d)
+                                </div>
+</div>
+</div>
+<!-- Account Item -->
+<div class="p-3 border-b border-border-subtle hover:bg-[#F8F9FA] transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-1">
+<div class="font-body-md text-body-md font-medium text-on-surface">Produbanco</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface">$74,300.00</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Corriente •••• 9921</div>
+<div class="font-label-sm text-label-sm text-success-green flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="check_circle">check_circle</span>
+                                    Al día
+                                </div>
+</div>
+</div>
+</div>
+<div class="p-3 border-t border-border-subtle text-center">
+<button class="font-body-md text-body-md text-primary font-medium hover:underline">Ver todas las cuentas</button>
+</div>
+</div>
+<!-- Cash Flow Movements (2/3 width on desktop) -->
+<div class="lg:col-span-2 bg-surface border border-border-subtle rounded-lg flex flex-col">
+<div class="p-4 border-b border-border-subtle flex justify-between items-center bg-surface-gray rounded-t-lg">
+<h3 class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">Últimos Movimientos de Caja</h3>
+<div class="flex gap-2">
+<button class="flex items-center gap-1 px-2 py-1 bg-surface border border-border-subtle rounded text-on-surface-variant font-label-sm hover:bg-surface-gray transition-colors">
+<span class="material-symbols-outlined text-[14px]" data-icon="calendar_today">calendar_today</span>
+                                Este Mes
+                            </button>
+<button class="flex items-center gap-1 px-2 py-1 bg-surface border border-border-subtle rounded text-on-surface-variant font-label-sm hover:bg-surface-gray transition-colors">
+<span class="material-symbols-outlined text-[14px]" data-icon="filter_alt">filter_alt</span>
+                                Filtros
+                            </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-border-subtle font-label-caps text-label-caps text-on-surface-variant">
+<th class="p-3 font-semibold">Fecha</th>
+<th class="p-3 font-semibold">Descripción</th>
+<th class="p-3 font-semibold">Categoría</th>
+<th class="p-3 font-semibold text-right">Monto</th>
+<th class="p-3 font-semibold">Estado</th>
+<th class="p-3 font-semibold w-10"></th>
+</tr>
+</thead>
+<tbody class="font-table-data text-table-data">
+<!-- Row 1 (Income) -->
+<tr class="border-b border-border-subtle hover:bg-[#F8F9FA] transition-colors group">
+<td class="p-3 text-on-surface-variant">12 Oct 2023</td>
+<td class="p-3 font-medium text-on-surface">Pago Factura FAC-2023-089</td>
+<td class="p-3 text-on-surface-variant">Cobros Clientes</td>
+<td class="p-3 text-right font-medium text-success-green">+$ 12,500.00</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-surface-container-low text-primary border border-border-subtle">Conciliado</span>
+</td>
+<td class="p-3 text-right">
+<button class="text-outline opacity-0 group-hover:opacity-100 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 (Expense) -->
+<tr class="border-b border-border-subtle hover:bg-[#F8F9FA] transition-colors group">
+<td class="p-3 text-on-surface-variant">11 Oct 2023</td>
+<td class="p-3 font-medium text-on-surface">Nómina Quincena 1 Oct</td>
+<td class="p-3 text-on-surface-variant">Recursos Humanos</td>
+<td class="p-3 text-right font-medium text-on-surface">-$ 45,200.00</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-surface-container-low text-primary border border-border-subtle">Conciliado</span>
+</td>
+<td class="p-3 text-right">
+<button class="text-outline opacity-0 group-hover:opacity-100 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 (Expense - Pending) -->
+<tr class="border-b border-border-subtle hover:bg-[#F8F9FA] transition-colors group">
+<td class="p-3 text-on-surface-variant">10 Oct 2023</td>
+<td class="p-3 font-medium text-on-surface">Pago Proveedores - AWS</td>
+<td class="p-3 text-on-surface-variant">Infraestructura TI</td>
+<td class="p-3 text-right font-medium text-on-surface">-$ 3,450.00</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-error-container text-on-error-container border border-error-container">Pendiente</span>
+</td>
+<td class="p-3 text-right">
+<button class="text-outline opacity-0 group-hover:opacity-100 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 (Transfer) -->
+<tr class="border-b border-border-subtle hover:bg-[#F8F9FA] transition-colors group">
+<td class="p-3 text-on-surface-variant">09 Oct 2023</td>
+<td class="p-3 font-medium text-on-surface">Transferencia a Cuenta Corriente</td>
+<td class="p-3 text-on-surface-variant">Interno</td>
+<td class="p-3 text-right font-medium text-on-surface-variant">$ 50,000.00</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-surface-container-low text-primary border border-border-subtle">Conciliado</span>
+</td>
+<td class="p-3 text-right">
+<button class="text-outline opacity-0 group-hover:opacity-100 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 (Income) -->
+<tr class="border-b border-border-subtle hover:bg-[#F8F9FA] transition-colors group">
+<td class="p-3 text-on-surface-variant">08 Oct 2023</td>
+<td class="p-3 font-medium text-on-surface">Liquidación T/C POS Central</td>
+<td class="p-3 text-on-surface-variant">Cobros Tarjetas</td>
+<td class="p-3 text-right font-medium text-success-green">+$ 8,920.50</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-surface-container-low text-primary border border-border-subtle">Conciliado</span>
+</td>
+<td class="p-3 text-right">
+<button class="text-outline opacity-0 group-hover:opacity-100 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-3 border-t border-border-subtle flex justify-between items-center bg-surface-gray mt-auto rounded-b-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mostrando 5 de 142 movimientos</span>
+<div class="flex gap-1">
+<button class="p-1 text-on-surface-variant hover:text-primary disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-1 text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

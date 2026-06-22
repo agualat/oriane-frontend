@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Conciliación Bancaria - Oriane ERP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#b2c5ff",
+                      "on-tertiary-fixed": "#380d00",
+                      "surface-bright": "#faf8ff",
+                      "inverse-on-surface": "#f0f0fb",
+                      "surface-variant": "#e1e2ec",
+                      "outline-variant": "#c3c6d6",
+                      "border-subtle": "#DFE1E6",
+                      "primary-container": "#0052cc",
+                      "on-secondary-fixed-variant": "#34476a",
+                      "on-tertiary-container": "#ffc6b2",
+                      "tertiary-fixed-dim": "#ffb59b",
+                      "on-background": "#191b23",
+                      "on-secondary-fixed": "#041b3c",
+                      "tertiary-fixed": "#ffdbcf",
+                      "tertiary": "#7b2600",
+                      "surface-dim": "#d9d9e4",
+                      "surface-gray": "#F4F5F7",
+                      "secondary-fixed-dim": "#b4c7f1",
+                      "on-error": "#ffffff",
+                      "deep-charcoal": "#252525",
+                      "surface-tint": "#0c56d0",
+                      "background": "#faf8ff",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-container": "#c4d2ff",
+                      "tertiary-container": "#a33500",
+                      "primary-fixed": "#dae2ff",
+                      "surface-container": "#ededf8",
+                      "error-red": "#FF5630",
+                      "success-green": "#36B37E",
+                      "surface-container-low": "#f3f3fd",
+                      "surface-container-highest": "#e1e2ec",
+                      "on-primary": "#ffffff",
+                      "on-secondary-container": "#475a7e",
+                      "secondary-container": "#bfd2fd",
+                      "on-secondary": "#ffffff",
+                      "on-surface-variant": "#434654",
+                      "surface": "#faf8ff",
+                      "inverse-primary": "#b2c5ff",
+                      "primary": "#003d9b",
+                      "outline": "#737685",
+                      "on-surface": "#191b23",
+                      "error": "#ba1a1a",
+                      "secondary": "#4c5e83",
+                      "on-primary-fixed-variant": "#0040a2",
+                      "on-error-container": "#93000a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed": "#001848",
+                      "secondary-fixed": "#d7e2ff",
+                      "error-container": "#ffdad6",
+                      "surface-container-high": "#e7e7f2",
+                      "inverse-surface": "#2e3038",
+                      "on-tertiary-fixed-variant": "#812800"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1440px",
+                      "sidebar-collapsed": "64px",
+                      "row-height-dense": "40px",
+                      "sidebar-width": "260px",
+                      "row-height-standard": "56px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "table-data": ["Inter"],
+                      "label-caps": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "table-data": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}]
+              }
+            }
+          }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .glass-card {
+                @apply bg-surface-container-lowest/90 backdrop-blur-md border border-border-subtle rounded-lg;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex overflow-hidden">
+<!-- SideNavBar Component -->
+<nav class="bg-surface-container-lowest dark:bg-inverse-surface w-sidebar-width h-screen fixed left-0 top-0 border-r border-border-subtle dark:border-outline-variant z-50 flex flex-col h-full py-6 hidden md:flex transition-all duration-300">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-bold">O</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight">Oriane</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Enterprise Suite</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto scrollbar-hide px-3">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-gray dark:hover:bg-surface-container-highest transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-gray dark:hover:bg-surface-container-highest transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-gray dark:hover:bg-surface-container-highest transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Sales</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary dark:text-inverse-primary font-bold border-l-4 border-primary dark:border-inverse-primary bg-surface-container-low dark:bg-surface-container-high opacity-90 transition-opacity font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+<span>Finance</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-gray dark:hover:bg-surface-container-highest transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span>Reports</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="mt-auto px-3 border-t border-border-subtle pt-4">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-gray dark:hover:bg-surface-container-highest transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-gray dark:hover:bg-surface-container-highest transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Support</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<div class="flex-1 md:ml-[260px] flex flex-col h-screen overflow-hidden">
+<!-- TopAppBar Component -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-border-subtle dark:border-outline-variant fixed top-0 right-0 w-full md:w-[calc(100%-260px)] h-row-height-standard z-40 flex justify-between items-center px-gutter">
+<div class="flex items-center gap-4 w-1/3">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-gray border border-border-subtle rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent font-body-md text-body-md transition-shadow" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-gray transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-gray transition-colors">
+<span class="material-symbols-outlined" data-icon="apps">apps</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-gray transition-colors ml-2">
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-border-subtle" data-alt="A small circular profile picture of a professional woman with dark hair in a corporate setting, used as a UI avatar in a modern minimalist dashboard. Soft even lighting." src="https://lh3.googleusercontent.com/aida/AP1WRLv9IZRbZmYYr1UT2J5HvlGcVx4heXp2WXHisluYGKqgQlFVuNJ35vXmmSDkHdU6ZChEjkGeD-tynCHHVRvCd6eUb6MICDYD1ezOmGmju8x127xfzAxYoV7SFL4yvwjxTiR_S9UmzxH0mIWtIiIO240E2Ft1ebzvQ0lh4ugtlZ898wfxAsXRgBpWKjtN3V9FNtXnVxBE41f35nJsY6WG7o77Nm9YanRoerMuMP0GoJb5rb3bcvPN_oHnBSs"/>
+</button>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 overflow-y-auto mt-[56px] bg-background p-gutter">
+<div class="max-w-container-max mx-auto h-full flex flex-col gap-6">
+<!-- Page Header & Controls -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Conciliación Bancaria</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Reconcile bank statements with system records for accurate financial reporting.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<select class="bg-surface-container-lowest border border-border-subtle rounded-lg px-4 py-2.5 font-body-md text-body-md text-deep-charcoal focus:ring-2 focus:ring-primary-container focus:outline-none">
+<option>Banco Pichincha - Cta Corriente ***456</option>
+<option>Produbanco - Cta Ahorros ***789</option>
+</select>
+<input class="bg-surface-container-lowest border border-border-subtle rounded-lg px-4 py-2.5 font-body-md text-body-md text-deep-charcoal focus:ring-2 focus:ring-primary-container focus:outline-none" type="month" value="2023-10"/>
+<button class="bg-primary-container hover:bg-primary-fixed-variant text-on-primary font-label-caps text-label-caps px-6 py-2.5 rounded-lg transition-colors flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+                            Upload Bank Statement
+                        </button>
+</div>
+</div>
+<!-- Summary Cards Row -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="glass-card p-4 flex flex-col justify-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-1">System Balance</span>
+<span class="font-headline-md text-headline-md text-deep-charcoal">$45,230.00</span>
+</div>
+<div class="glass-card p-4 flex flex-col justify-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-1">Bank Balance</span>
+<span class="font-headline-md text-headline-md text-deep-charcoal">$45,850.50</span>
+</div>
+<div class="glass-card p-4 flex flex-col justify-center border-l-4 border-l-error-red">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-1">Difference</span>
+<span class="font-headline-md text-headline-md text-error-red">-$620.50</span>
+</div>
+<div class="glass-card p-4 flex flex-col justify-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-1">Unmatched Items</span>
+<span class="font-headline-md text-headline-md text-primary-container">12</span>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex items-center justify-between bg-surface-gray p-3 rounded-lg border border-border-subtle">
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest border border-border-subtle rounded text-deep-charcoal hover:bg-surface-dim transition-colors font-body-md text-body-md text-sm">
+<span class="material-symbols-outlined text-[18px] text-primary-container">auto_fix_high</span>
+                            Auto-Match
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest border border-border-subtle rounded text-deep-charcoal hover:bg-surface-dim transition-colors font-body-md text-body-md text-sm" disabled="">
+<span class="material-symbols-outlined text-[18px] text-outline">link</span>
+                            Manual Match
+                        </button>
+</div>
+<button class="flex items-center gap-2 px-6 py-2 bg-success-green text-on-primary rounded font-label-caps text-label-caps hover:opacity-90 transition-opacity shadow-sm">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+                        Complete Reconciliation
+                    </button>
+</div>
+<!-- Split Dashboard Area -->
+<div class="flex-1 flex flex-col lg:flex-row gap-6 min-h-[500px]">
+<!-- Left Column: Bank Statement -->
+<div class="flex-1 flex flex-col glass-card overflow-hidden">
+<div class="p-4 bg-surface-gray border-b border-border-subtle flex justify-between items-center">
+<h3 class="font-label-caps text-label-caps text-deep-charcoal flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[18px]">account_balance_wallet</span>
+                                Estado de Cuenta Bancario
+                            </h3>
+<span class="px-2 py-1 bg-surface-container-lowest border border-border-subtle rounded text-xs font-medium text-outline">89 items</span>
+</div>
+<div class="flex-1 overflow-auto bg-surface-container-lowest">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-gray z-10 border-b border-border-subtle">
+<tr>
+<th class="w-10 px-4 py-2"><input class="rounded border-outline text-primary-container focus:ring-primary-container" type="checkbox"/></th>
+<th class="px-4 py-3 font-label-caps text-label-caps text-on-surface-variant">Date</th>
+<th class="px-4 py-3 font-label-caps text-label-caps text-on-surface-variant">Description</th>
+<th class="px-4 py-3 font-label-caps text-label-caps text-on-surface-variant text-right">Amount</th>
+<th class="w-12 px-2 py-3 text-center"></th>
+</tr>
+</thead>
+<tbody class="font-table-data text-table-data text-deep-charcoal">
+<!-- Matched Row -->
+<tr class="border-b border-border-subtle hover:bg-surface-gray transition-colors group cursor-pointer bg-success-green/5">
+<td class="px-4 py-3"><input class="rounded border-outline text-primary-container focus:ring-primary-container" type="checkbox"/></td>
+<td class="px-4 py-3 whitespace-nowrap">Oct 12, 2023</td>
+<td class="px-4 py-3 max-w-[200px] truncate" title="TRF PAGO PROVEEDOR TECH SA">TRF PAGO PROVEEDOR TECH SA</td>
+<td class="px-4 py-3 text-right font-medium text-error-red">-$1,250.00</td>
+<td class="px-2 py-3 text-center">
+<span class="material-symbols-outlined text-success-green text-[18px]" title="Matched">link</span>
+</td>
+</tr>
+<!-- Suggested Row -->
+<tr class="border-b border-border-subtle hover:bg-surface-gray transition-colors group cursor-pointer bg-primary-container/5">
+<td class="px-4 py-3"><input class="rounded border-outline text-primary-container focus:ring-primary-container" type="checkbox"/></td>
+<td class="px-4 py-3 whitespace-nowrap">Oct 14, 2023</td>
+<td class="px-4 py-3 max-w-[200px] truncate">DEP EFECTIVO CAJA 1</td>
+<td class="px-4 py-3 text-right font-medium text-success-green">+$450.00</td>
+<td class="px-2 py-3 text-center">
+<span class="material-symbols-outlined text-primary-container text-[18px]" title="Suggested Match">flare</span>
+</td>
+</tr>
+<!-- Unmatched Row -->
+<tr class="border-b border-border-subtle hover:bg-surface-gray transition-colors group cursor-pointer">
+<td class="px-4 py-3"><input class="rounded border-outline text-primary-container focus:ring-primary-container" type="checkbox"/></td>
+<td class="px-4 py-3 whitespace-nowrap">Oct 15, 2023</td>
+<td class="px-4 py-3 max-w-[200px] truncate">COMISION MANTENIMIENTO CTA</td>
+<td class="px-4 py-3 text-right font-medium text-error-red">-$15.50</td>
+<td class="px-2 py-3 text-center">
+<span class="material-symbols-outlined text-outline-variant text-[18px]" title="Unmatched">link_off</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Column: System Records -->
+<div class="flex-1 flex flex-col glass-card overflow-hidden">
+<div class="p-4 bg-surface-gray border-b border-border-subtle flex justify-between items-center">
+<h3 class="font-label-caps text-label-caps text-deep-charcoal flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[18px]">dns</span>
+                                Libros del Sistema
+                            </h3>
+<span class="px-2 py-1 bg-surface-container-lowest border border-border-subtle rounded text-xs font-medium text-outline">92 items</span>
+</div>
+<div class="flex-1 overflow-auto bg-surface-container-lowest">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-gray z-10 border-b border-border-subtle">
+<tr>
+<th class="w-12 px-2 py-3 text-center"></th>
+<th class="px-4 py-3 font-label-caps text-label-caps text-on-surface-variant">Ref #</th>
+<th class="px-4 py-3 font-label-caps text-label-caps text-on-surface-variant">Date</th>
+<th class="px-4 py-3 font-label-caps text-label-caps text-on-surface-variant text-right">Amount</th>
+<th class="w-10 px-4 py-2"><input class="rounded border-outline text-primary-container focus:ring-primary-container" type="checkbox"/></th>
+</tr>
+</thead>
+<tbody class="font-table-data text-table-data text-deep-charcoal">
+<!-- Matched Row -->
+<tr class="border-b border-border-subtle hover:bg-surface-gray transition-colors group cursor-pointer bg-success-green/5">
+<td class="px-2 py-3 text-center">
+<span class="material-symbols-outlined text-success-green text-[18px]" title="Matched">link</span>
+</td>
+<td class="px-4 py-3 font-medium text-primary-container">PAY-8821</td>
+<td class="px-4 py-3 whitespace-nowrap">Oct 11, 2023</td>
+<td class="px-4 py-3 text-right font-medium text-error-red">-$1,250.00</td>
+<td class="px-4 py-3"><input class="rounded border-outline text-primary-container focus:ring-primary-container" type="checkbox"/></td>
+</tr>
+<!-- Suggested Row -->
+<tr class="border-b border-border-subtle hover:bg-surface-gray transition-colors group cursor-pointer bg-primary-container/5">
+<td class="px-2 py-3 text-center">
+<span class="material-symbols-outlined text-primary-container text-[18px]" title="Suggested Match">flare</span>
+</td>
+<td class="px-4 py-3 font-medium text-primary-container">REC-4492</td>
+<td class="px-4 py-3 whitespace-nowrap">Oct 14, 2023</td>
+<td class="px-4 py-3 text-right font-medium text-success-green">+$450.00</td>
+<td class="px-4 py-3"><input class="rounded border-outline text-primary-container focus:ring-primary-container" type="checkbox"/></td>
+</tr>
+<!-- Unmatched Row -->
+<tr class="border-b border-border-subtle hover:bg-surface-gray transition-colors group cursor-pointer">
+<td class="px-2 py-3 text-center">
+<span class="material-symbols-outlined text-outline-variant text-[18px]" title="Unmatched">link_off</span>
+</td>
+<td class="px-4 py-3 font-medium text-primary-container">JE-1092</td>
+<td class="px-4 py-3 whitespace-nowrap">Oct 16, 2023</td>
+<td class="px-4 py-3 text-right font-medium text-error-red">-$605.00</td>
+<td class="px-4 py-3"><input class="rounded border-outline text-primary-container focus:ring-primary-container" type="checkbox"/></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,9 @@
+.git
+.gitattributes
+.gitignore
+.github
+.next
+node_modules
+.DS_Store
+*.md
+opencode.jsonc

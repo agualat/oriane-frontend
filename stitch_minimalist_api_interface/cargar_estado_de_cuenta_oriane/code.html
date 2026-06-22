@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="es" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Cargar Estado de Cuenta - Oriane ERP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#0052cc",
+                        "primary": "#003d9b",
+                        "surface-container-high": "#e7e7f2",
+                        "on-surface-variant": "#434654",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "on-tertiary-container": "#ffc6b2",
+                        "on-secondary-container": "#475a7e",
+                        "on-secondary-fixed-variant": "#34476a",
+                        "surface-container": "#ededf8",
+                        "error-red": "#FF5630",
+                        "tertiary-container": "#a33500",
+                        "deep-charcoal": "#252525",
+                        "surface-container-lowest": "#ffffff",
+                        "border-subtle": "#DFE1E6",
+                        "surface-dim": "#d9d9e4",
+                        "secondary": "#4c5e83",
+                        "secondary-fixed-dim": "#b4c7f1",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f3f3fd",
+                        "success-green": "#36B37E",
+                        "surface-container-highest": "#e1e2ec",
+                        "outline": "#737685",
+                        "surface-tint": "#0c56d0",
+                        "inverse-on-surface": "#f0f0fb",
+                        "surface-gray": "#F4F5F7",
+                        "tertiary-fixed": "#ffdbcf",
+                        "surface-bright": "#faf8ff",
+                        "surface-variant": "#e1e2ec",
+                        "secondary-container": "#bfd2fd",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#c3c6d6",
+                        "background": "#faf8ff",
+                        "tertiary-fixed-dim": "#ffb59b",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#d7e2ff",
+                        "on-background": "#191b23",
+                        "primary-fixed": "#dae2ff",
+                        "tertiary": "#7b2600",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#380d00",
+                        "on-surface": "#191b23",
+                        "on-secondary-fixed": "#041b3c",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#b2c5ff",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2e3038",
+                        "on-primary-container": "#c4d2ff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#001848",
+                        "surface": "#faf8ff",
+                        "on-tertiary-fixed-variant": "#812800"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "row-height-standard": "56px",
+                        "gutter": "24px",
+                        "sidebar-collapsed": "64px",
+                        "row-height-dense": "40px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "table-data": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "table-data": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface-gray text-on-surface min-h-screen flex antialiased">
+<!-- SideNavBar -->
+<nav class="hidden md:flex fixed left-0 top-0 h-full w-sidebar-width z-50 flex-col bg-surface-container-low dark:bg-inverse-surface border-r border-border-subtle dark:border-outline-variant py-6">
+<div class="px-gutter mb-8">
+<span class="font-headline-md text-headline-md font-bold tracking-tight text-primary dark:text-primary-fixed">Oriane</span>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">ERP Corporativo</div>
+</div>
+<div class="flex-1 flex flex-col gap-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:text-primary hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-colors duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:text-primary hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-colors duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-md text-body-md">Inventario</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:text-primary hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-colors duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-md text-body-md">Ventas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary dark:text-primary-fixed-dim font-bold border-l-4 border-primary-container bg-primary-container/10 active:scale-[0.98] transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-body-md text-body-md">Finanzas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:text-primary hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-colors duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Reportes</span>
+</a>
+</div>
+<div class="mt-auto px-4 pt-4 border-t border-border-subtle flex flex-col gap-1">
+<button class="w-full py-2 bg-primary-container text-white font-body-md text-body-md rounded-DEFAULT hover:bg-primary transition-colors">Ajustes del Sistema</button>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:text-primary hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-colors duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md text-body-md">Ayuda</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:text-primary hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-colors duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-md text-body-md">Cerrar Sesión</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 md:ml-[260px] flex flex-col h-screen overflow-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-full md:w-[calc(100%-260px)] h-row-height-standard z-40 bg-surface-bright dark:bg-surface-dim border-b border-border-subtle dark:border-outline-variant flex justify-between items-center px-gutter">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface-variant p-2 hover:bg-surface-container rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="md:hidden font-headline-md text-headline-md font-bold text-primary">Oriane</span>
+<div class="hidden sm:flex items-center bg-surface-container rounded-full px-4 py-1.5 focus-within:ring-2 focus-within:ring-primary-container transition-all">
+<span class="material-symbols-outlined text-outline text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md text-on-surface placeholder:text-outline w-64" placeholder="Buscar..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface rounded-full p-2 transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface rounded-full p-2 transition-all">
+<span class="material-symbols-outlined">apps</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface rounded-full p-2 transition-all">
+<span alt="Foto de perfil" class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 overflow-y-auto pt-row-height-standard p-gutter w-full max-w-container-max mx-auto">
+<div class="mb-8">
+<h1 class="font-headline-lg text-headline-lg text-deep-charcoal">Cargar Estado de Cuenta</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Importa tus movimientos bancarios para iniciar el proceso de conciliación.</p>
+</div>
+<div class="gap-6">
+<!-- Columna Principal (Config y Dropzone) -->
+<div class="flex flex-col gap-6">
+<!-- Configuración de Importación -->
+<div class="bg-surface-container-lowest border border-border-subtle rounded-lg p-6"><div class="flex flex-col md:flex-row gap-8 items-start"><div class="flex-1 w-full"><h2 class="font-headline-md text-headline-md text-deep-charcoal mb-4">1. Configuración de Cuenta</h2><label class="block font-label-caps text-label-caps text-on-surface-variant mb-1">Cuenta Bancaria *</label><select class="w-full bg-surface-container-lowest border border-border-subtle rounded text-body-md font-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container py-2 px-3 mb-6"><option disabled="" selected="" value="">Selecciona una cuenta</option><option value="1">Banco Santander - Cta Cte 12345</option><option value="2">Banco de Chile - Cta Cte 67890</option><option value="3">Scotiabank - Tarjeta Crédito</option></select><div class="flex gap-3"><button class="flex-1 bg-primary-container text-white font-body-md text-body-md py-3 rounded opacity-50 cursor-not-allowed flex items-center justify-center gap-2"><span class="material-symbols-outlined text-sm">upload</span>Iniciar Importación</button><button class="px-6 bg-transparent border border-border-subtle text-deep-charcoal font-body-md text-body-md py-3 rounded hover:bg-surface-gray transition-colors">Cancelar</button></div></div><div class="flex-1 w-full"><h2 class="font-headline-md text-headline-md text-deep-charcoal mb-4">2. Archivo a Importar</h2><div class="border-2 border-dashed border-border-subtle bg-surface-gray hover:bg-surface-container-low transition-colors rounded-lg p-8 flex flex-col items-center justify-center cursor-pointer group" id="dropzone"><div class="flex gap-4 mb-4 text-outline group-hover:text-primary transition-colors"><span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 0;">description</span><span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 0;">table_chart</span><span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 0;">receipt_long</span></div><p class="font-body-md text-body-md text-deep-charcoal text-center font-medium">Arrastra y suelta tu archivo aquí</p><p class="font-label-sm text-label-sm text-on-surface-variant text-center mt-1 mb-4">Soporta .csv, .xls, .xlsx, .ofx (Máx 10MB)</p><button class="bg-surface-container-lowest border border-border-subtle text-deep-charcoal font-body-md text-body-md px-4 py-2 rounded shadow-sm hover:bg-surface-container transition-colors">Seleccionar Archivo</button><input accept=".csv, .xls, .xlsx, .ofx" class="hidden" id="fileInput" type="file"></div></div></div></div>
+<!-- Dropzone -->
+
+</div>
+<!-- Panel Lateral (Guía y Acciones) -->
+
+</div>
+<!-- Sección de Previsualización (Inicialmente vacía) -->
+<div class="mt-8 bg-surface-container-lowest border border-border-subtle rounded-lg overflow-hidden">
+<div class="p-4 border-b border-border-subtle bg-surface-gray flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-deep-charcoal">Previsualización de Datos</h2>
+<span class="font-label-sm text-label-sm text-outline bg-surface-container px-2 py-1 rounded">Esperando archivo...</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-gray border-b border-border-subtle">
+<th class="py-2 px-4 font-label-caps text-label-caps text-on-surface-variant w-12 text-center">#</th>
+<th class="py-2 px-4 font-label-caps text-label-caps text-on-surface-variant">Fecha</th>
+<th class="py-2 px-4 font-label-caps text-label-caps text-on-surface-variant">Descripción</th>
+<th class="py-2 px-4 font-label-caps text-label-caps text-on-surface-variant">Documento</th>
+<th class="py-2 px-4 font-label-caps text-label-caps text-on-surface-variant text-right">Debe</th>
+<th class="py-2 px-4 font-label-caps text-label-caps text-on-surface-variant text-right">Haber</th>
+<th class="py-2 px-4 font-label-caps text-label-caps text-on-surface-variant text-right">Saldo</th>
+</tr>
+</thead>
+<tbody class="font-table-data text-table-data text-on-surface">
+<!-- Empty State -->
+<tr>
+<td class="py-12 text-center text-outline" colspan="7">
+<span class="material-symbols-outlined text-4xl mb-2 opacity-50">table_rows</span>
+<p class="font-body-md">Los datos aparecerán aquí una vez que cargues un archivo.</p>
+</td>
+</tr>
+<!-- Ejemplo de datos (Oculto por defecto, se puede mostrar con JS) -->
+<!--
+                            <tr class="border-b border-border-subtle hover:bg-[#F8F9FA] transition-colors h-row-height-dense">
+                                <td class="py-2 px-4 text-center text-outline">1</td>
+                                <td class="py-2 px-4">12/10/2023</td>
+                                <td class="py-2 px-4 truncate max-w-[200px]">PAGO PROVEEDOR SERVICIOS SA</td>
+                                <td class="py-2 px-4 text-outline">TRF-9921</td>
+                                <td class="py-2 px-4 text-right">500,000</td>
+                                <td class="py-2 px-4 text-right text-outline">-</td>
+                                <td class="py-2 px-4 text-right">1,500,000</td>
+                            </tr>
+                            -->
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+<script>
+        // Simple JS for dropzone interaction styling
+        const dropzone = document.getElementById('dropzone');
+        
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropzone.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropzone.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropzone.addEventListener(eventName, unhighlight, false);
+        });
+
+        function highlight(e) {
+            dropzone.classList.add('border-primary-container', 'bg-surface-container-low');
+            dropzone.classList.remove('border-border-subtle', 'bg-surface-gray');
+        }
+
+        function unhighlight(e) {
+            dropzone.classList.remove('border-primary-container', 'bg-surface-container-low');
+            dropzone.classList.add('border-border-subtle', 'bg-surface-gray');
+        }
+    </script>
+
+
+</body></html>
